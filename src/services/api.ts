@@ -1,7 +1,7 @@
-//const API_URL = 'https://apirest-mongobd-4.onrender.com';
-const API_URL = 'http://localhost:5000';
+const API_URL = 'https://apirest-mongobd-4.onrender.com';
+//const API_URL = 'http://localhost:5000';
 
-export async function login(email: string, password: string) {
+export const login = async(email: string, password: string) => {
     try {
         const response = await fetch(`${API_URL}/api/auth`, {
             method: 'POST',
@@ -32,7 +32,7 @@ export async function login(email: string, password: string) {
     }
 }
 
-export async function obtenerCursos(token: string) {    
+export const obtenerCursos = async(token: string) => {
 
     try {
         const response = await fetch(`${API_URL}/api/cursos`, {
@@ -91,7 +91,7 @@ export async function obtenerCursos(token: string) {
     }
 }
 
-export async function crearCurso(curso: any, token: string) {
+export const crearCurso = async(curso: any, token: string) => {
     
     try {
         const response = await fetch(`${API_URL}/api/cursos`, {
@@ -129,7 +129,7 @@ export async function crearCurso(curso: any, token: string) {
     }
 }
 
-export async function actualizarCurso(id: string, curso: any, token: string) {
+export const actualizarCurso = async(id: string, curso: any, token: string) => {
     const response = await fetch(`${API_URL}/api/curso/${id}`, {
         method: 'PUT',
         headers: {
@@ -146,7 +146,7 @@ export async function actualizarCurso(id: string, curso: any, token: string) {
     return await response.json();
 }
 
-export async function desactivarCurso(id: string, token: string) {
+export const desactivarCurso = async(id: string, token: string) => {
     const response = await fetch(`${API_URL}/api/curso/${id}`, {
         method: 'DELETE',
         headers: {
